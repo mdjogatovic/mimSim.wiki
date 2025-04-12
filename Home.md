@@ -7,10 +7,12 @@ The model consists of blocks that are interconnected by connections. The connect
 The software is characterized by the so-called drag&drop interface by which blocks and objects, which are on the palette (Figure 1), are dragged onto the model sheet. After dragging, blocks and objects can be arranged on the model list as desired. Also, by clicking on the input or output port of the block and dragging it is possible to connect two different blocks. The model sheet is of infinite size and can be moved, enlarged and reduced as desired. Blocks and objects of the model can be selected, their properties can be changed, deleted and copied.
 
 ![mimSim Simulation Software screenshot](https://github.com/user-attachments/assets/d874068a-c851-460f-bd7b-92addb8619e7)
+Figure 1. _Screenshot of mimSim Simulation software_
 
 In the mimSim simulation software, there are two types of reports and one output. The first report shows the simulation results and can be generated and displayed after completing a simulation experiment (Figure 2). The second report can be generated at any point in time, and its purpose is to provide a detailed and clear description of the model. The output is used to show intermediate results and messages during the execution of the simulation model.
 
 ![mimSim Simulation Software report screenshot](https://github.com/user-attachments/assets/2129f330-ecca-47ba-84cb-ef0832a4a214)
+Figure 2. _Screenshot of mimSim Simulation software report_
 
 "Since Python is a software scripting language, is it necessary to have a good knowledge of that programming language?" is one of the first questions that a non-programming user would ask. The answer to this question is that some knowledge of the Python programming language is necessary, but that the level of knowledge necessary to use the software can mostly be learned through the examples provided. Usage of the language is straightforward and simple, except in a few situations which will be explained later. Of course, if you're a Python guru, that's fantastic, and maybe you can use that knowledge to make some very complex models with the application of 2D or 3D animation.
 
