@@ -23,3 +23,50 @@ Someone who has experience in using simulation software for discrete stochastic 
 At the end of the introduction, here are few words regarding the technical implementation of the software itself. It is difficult to create application simulation software that does not use some programming language internally. Different software uses different languages, some of which have solutions unique to that software. mimSim uses Python for several reasons. It is a modern language that has a clean and relatively simple syntax. It is also popular and well documented with many libraries. The graphical interface of the software is implemented using the `tkinter` library, where the model is drawn using the `tkpath` library. Model reports are generated and displayed using web technologies (HTML, CSS, JSON) and are pregenerated with the `jinja2` library. The extension of the model is .sim. It is a zipped text file saved in tabular JSON format. This means that it is possible to change the content of the model programmatically or manually.
 
 The software installation contains a large number of different sample models from which it is possible to familiarize yourself with the capabilities of this version of the software.
+
+## Simulation Strategy
+
+The software uses a time-advance mechanism based on event scheduling. Events are placed in a future events list, sorted by time and priority. The next event is executed, and unconditional events are scheduled.
+
+Events can be conditional (waiting for a condition, like resource release) or unconditional (scheduled for a specific time, like entity arrival). Conditional events wait in queues, which form in front of blocked blocks (e.g., Server, Seize, Barrier, or Queue blocks with limited capacity).
+
+Unconditional events occur in Source, Delay, and Server blocks. Other blocks perform operations on entities, objects, or system states (e.g., Sink removes entities, Change modifies attributes, Release frees resources, Branch routes entities).
+
+## Objects and Blocks
+
+Static objects are represented as blocks without ports, while blocks with ports (input, output, or both) represent model components. Most blocks have input and output ports, except Source (output only) and Sink (input only).
+
+Block names must follow Python identifier rules (start with a letter or underscore, no numbers at the start, no reserved keywords, and case-sensitive). The software ensures unique and valid names.
+
+Double-clicking a block or right-clicking and selecting "Properties" opens a properties form. Changes are confirmed with "OK," canceled with "Cancel," or applied without closing with "Apply."
+
+Blocks can be accessed in Python code using variables matching their names. Some objects can be called (e.g., distributions, Select), returning values, while others are accessed via properties.
+
+Common Block Properties:
+
+entries: Number of entities that entered the block.
+
+current: Current number of entities in the block.
+
+maximum: Maximum number of entities in the block.
+
+average_time: Average time entities spend in the block.
+
+average_contents: Average number of entities in the block.
+
+Global Functions and Variables:
+
+name(e): Entity class name.
+
+time(): Simulation time in default units.
+
+tu(): Default time unit.
+
+starttime(): Simulation start time.
+
+duration(): Elapsed simulation time.
+
+Time units: millisecond, second, minute, hour, day, week.
+
+reset: Global boolean for warm-up period control.
+
