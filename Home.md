@@ -44,7 +44,7 @@ Blocks can be accessed in Python code using variables matching their names. Some
 
 Common Block Properties:
 
-entries: Number of entities that entered the block.
+[entries]: Number of entities that entered the block.
 
 current: Current number of entities in the block.
 
